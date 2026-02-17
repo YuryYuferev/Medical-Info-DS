@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск — MedInfo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>...</header>
+    <main>
+        <div class="container search-container">
+            <h2>Поиск по сайту</h2>
+            <input type="text" id="searchInput" placeholder="Введите симптом, заболевание или статью..." autofocus>
+            <div id="results"></div>
+        </div>
+    </main>
+    <footer>...</footer>
+
+    <script>
+        // База данных для поиска (русская версия)
+        const searchData = [
+            { title: "Головная боль", type: "Симптом", url: "/symptoms.html" },
+            { title: "Боль в груди", type: "Симптом", url: "/symptoms.html" },
+            { title: "Лихорадка", type: "Симптом", url: "/symptoms.html" },
+            { title: "Гипертония", type: "Заболевание", url: "/diseases.html" },
+            { title: "Сахарный диабет", type: "Заболевание", url: "/diseases.html" },
+            { title: "Иммунотерапия", type: "Статья", url: "/articles.html" },
+            { title: "МикроРНК в кардиологии", type: "Статья", url: "/articles.html" }
+        ];
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            if (!query.trim()) {
+                resultsDiv.innerHTML = '<p>Введите запрос для поиска.</p>';
+                return;
+            }
+            const filtered = searchData.filter(item => 
+                item.title.toLowerCase().includes(query)
+            );
+            if (filtered.length === 0) {
+                resultsDiv.innerHTML = '<p>Ничего не найдено.</p>';
+                return;
+            }
+            let html = '';
+            filtered.forEach(item => {
+                html += `<div class="result-item">
+                            <h3><a href="${item.url}">${item.title}</a></h3>
+                            <p>${item.type}</p>
+                        </div>`;
+            });
+            resultsDiv.innerHTML = html;
+        }
+
+        document.getElementById('searchInput').addEventListener('input', performSearch);
+        window.addEventListener('load', performSearch);
+    </script>
+</body>
+</html>
